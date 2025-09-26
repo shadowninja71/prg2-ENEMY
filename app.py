@@ -17,3 +17,4 @@ class Enemy:
 slime = Enemy(10, 5, "Slime")
 slime.print_status()
 slime.attack()
+slime.take_damage(3)
