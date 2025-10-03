@@ -4,8 +4,8 @@ class Enemy:
         self.attack_power = attack
         self.name = name
     
-    def attack_status(self):
-        print(f"{self.name} attackerar för {self.attack_power} skada")
+    def attack_status(self, target: 'Enemy'):
+        print(f"{self.name} attackerar {target.name}")
 
     def take_damage(self, damage):
         self.health -= damage
@@ -15,6 +15,10 @@ class Enemy:
         print(f"fiende med namnet {self.name} har {self.health} hp")
 
 slime = Enemy(10, 5, "Slime")
+goblin = Enemy(15, 7, "Goblin")
 slime.print_status()
-slime.attack()
-slime.take_damage(3)
+goblin.print_status()
+
+goblin.attack_status(slime)
+slime.take_damage(goblin.attack_power)
+slime.print_status()
